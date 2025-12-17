@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Task Tracker</title>
+    <link rel="stylesheet" href="{% static 'tasks/style.css' %}">
+</head>
+<body>
+    <h1>My Tasks</h1>
+    <form action="{% url 'add_task' %}" method="POST" style="margin-bottom: 30px; display: flex; gap: 10px;">
+    {% csrf_token %} <input type="text" name="title" placeholder="What needs to be done?" required 
+           style="padding: 10px; border-radius: 8px; border: 1px solid #ddd; flex-grow: 1;">
+    <button type="submit" style="padding: 10px 20px; background: #1a73e8; color: white; border: none; border-radius: 8px; cursor: pointer;">
+        Add
+    </button>
+</form>
+    <ul>
+    {% for task in tasks %} <li>
+            <span>{{ task.title }}</span>
+            <span>
+                {% if task.completed %}
+                    ✅ Done
+                {% else %}
+                    <a href="{% url 'complete_task' task.id %}">⏳ Mark Done</a>
+                {% endif %}
+            </span>
+        </li>
+    {% endfor %}
+</ul>
+{% for task in tasks %}
+    <li>
+        <span>{{ task.title }}</span>
+        <span>
+            <a href="{% url 'complete_task' task.id %}">⏳</a>
+            
+            <a href="{% url 'delete_task' task.id %}" style="color: red; margin-left: 10px;">❌</a>
+        </span>
+    </li>
+{% endfor %}
